@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CIN Checker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="checker.js"></script>
+</head>
+<body>
+<main>
+<section class="entry">
+<header>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3h13v5M7 7h1m3 0h1m-5 4h1m-1 4h1m-5 6h9"/><circle cx="16" cy="15" r="4.5"/><path d="m19.5 18.5 3 3"/></svg>
+<div><h1>CIN CHECKER</h1><p>Check company and LLP identity numbers</p></div>
+</header>
+<label for="cin">Paste CINs or LLPINs, one per line</label>
+<textarea id="cin" spellcheck="false" autocapitalize="characters" aria-describedby="hint warning" placeholder="U74999MH2000PTC123456&#10;AAB-1234"></textarea>
+<div id="hint"><span>CIN: 21 characters. LLPIN: AAA-1234</span><output id="count" for="cin">0 numbers</output></div>
+<p id="warning" role="alert"></p>
+<div class="actions">
+<button id="check" disabled><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Check numbers</button>
+<button id="clear"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Reset</button>
+</div>
+<details class="guideBox">
+<summary>Format guide</summary>
+<aside aria-label="Format guide">
+<div role="tablist" aria-label="Number format">
+<button role="tab" id="companyTab" aria-controls="companyGuide" aria-selected="true">Company (CIN)</button>
+<button role="tab" id="llpTab" aria-controls="llpGuide" aria-selected="false" tabindex="-1">LLP (LLPIN)</button>
+</div>
+<div role="tabpanel" id="companyGuide" aria-labelledby="companyTab">
+<code>U74999MH2000PTC123456</code>
+<div class="guide">
+<div><span>1</span><b>U</b>Listing</div>
+<div><span>2–6</span><b>74999</b>Industry code</div>
+<div><span>7–8</span><b>MH</b>State</div>
+<div><span>9–12</span><b>2000</b>Year</div>
+<div><span>13–15</span><b>PTC</b>Company type</div>
+<div><span>16–21</span><b>123456</b>Registration number</div>
+</div>
+</div>
+<div role="tabpanel" id="llpGuide" aria-labelledby="llpTab" hidden>
+<code>AAB-1234</code>
+<div class="guide">
+<div><span>1–3</span><b>AAB</b>3 letters</div>
+<div><span>4</span><b>-</b>Hyphen</div>
+<div><span>5–8</span><b>1234</b>4 digits</div>
+</div>
+</div>
+</aside>
+</details>
+</section>
+<section class="results" aria-label="Results">
+<div id="empty">
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="25" height="35" rx="4" fill="white"/><path d="M15 14h11m-11 7h7m-7 7h3"/><circle cx="31" cy="31" r="10" fill="#e2edff"/><path d="m38 38 6 6"/></svg>
+<h2>Your results will appear here</h2>
+</div>
+<div id="output" hidden>
+<div class="bar"><h2>Results</h2><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg><span>Copy as CSV</span></button></div>
+<textarea id="manual" hidden readonly aria-label="CSV for manual copying"></textarea>
+<div class="filters" role="group" aria-label="Filter results">
+<button id="all">All <span></span></button>
+<button id="valid">Valid <span></span></button>
+<button id="invalid">Not valid <span></span></button>
+</div>
+<p id="summary" role="status"></p>
+<div id="cards" tabindex="0" role="region" aria-label="Number details"></div>
+<button id="more">Show more</button>
+</div>
+</section>
+<footer>A valid format does not prove that a company or LLP exists. Verify registration at <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">mca.gov.in ↗</a>.</footer>
+</main>
+</body>
+</html>

@@ -61,10 +61,9 @@ function validate(value) {
 
 const select = selector => document.querySelector(selector)
 const input = select('#cin'), output = select('#output'), cards = select('#cards')
-const copy = select('#copy'), manual = select('#manual')
 const filters = ['all','valid','invalid']
 const labels = ['Entity','Listing status','State','Year of incorporation','Company type']
-let groups, visible = [], timer, shown = 0
+let groups, visible = [], shown = 0
 
 function refresh() {
   const count = input.value.split('\n').reduce((n,line) => n + Number(/\S/.test(line)),0)
@@ -77,7 +76,7 @@ function refresh() {
   select('#empty').hidden = false
   select('#warning').textContent = ''
   input.removeAttribute('aria-invalid')
-  resetCopy()
+  closeDownloads()
 }
 
 function check() {
@@ -154,7 +153,7 @@ function render(active) {
     select('#'+key+' span').textContent = groups[key].length
   }
   visible = groups[active]
-  resetCopy()
+  closeDownloads()
   cards.replaceChildren()
   shown = 0
   showMore()
@@ -164,52 +163,6 @@ function render(active) {
 select('#more').onclick = showMore
 for (const key of filters) select('#'+key).onclick = () => render(key)
 
-function csvCell(value) {
-  // Keep pasted identifiers from being interpreted as spreadsheet formulas.
-  const safe = /^[=+@-]/.test(value) ? "'" + value : value
-  return '"' + safe.replaceAll('"','""') + '"'
-}
-
-function makeCSV(data) {
-  const headers = ['CIN / LLPIN','Validity',...labels]
-  const output = [[...headers, 'Errors']]
-  for (const {id, entity, errors, fields} of data) {
-    const details = errors.length ? ['','','',''] : fields.map(v => v === '—' ? '' : v)
-    output.push([id, errors.length ? 'Not valid' : 'Valid', entity, ...details, errors.join(' ')])
-  }
-  return output.map(row => row.map(csvCell).join(',')).join('\r\n')
-}
-
-function resetCopy() {
-  clearTimeout(timer)
-  copy.disabled = !visible.length
-  select('#copy span').textContent = 'Copy as CSV'
-  manual.hidden = true
-  manual.value = ''
-}
-
-copy.onclick = async () => {
-  const data = visible
-  const csv = makeCSV(data)
-  try {
-    await navigator.clipboard.writeText(csv)
-  } catch {
-    if (data !== visible) return
-    manual.hidden = false
-    manual.value = csv
-    manual.select()
-    if (!document.execCommand?.('copy')) {
-      select('#copy span').textContent = 'Press Ctrl+C'
-      return
-    }
-    manual.hidden = true
-    copy.focus()
-  }
-  if (data !== visible) return
-  select('#copy span').textContent = 'Copied!'
-  clearTimeout(timer)
-  timer = setTimeout(resetCopy, 2000)
-}
 input.oninput = refresh
 input.onkeydown = event => {
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {

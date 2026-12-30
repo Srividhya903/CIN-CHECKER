@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CIN Checker</title>
 <link rel="stylesheet" href="style.css">
+<script defer src="vendor/fflate/umd/index.js"></script>
+<script defer src="vendor/jspdf/dist/jspdf.umd.min.js"></script>
+<script defer src="vendor/jspdf-autotable/dist/jspdf.plugin.autotable.min.js"></script>
+<script defer src="downloads.js"></script>
 <script defer src="checker.js"></script>
 </head>
 <body>
@@ -61,8 +65,17 @@
 <p>See listing status, state, year of incorporation and company type</p>
 </div>
 <div id="output" hidden>
-<div class="bar"><h2>Results</h2><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg><span>Copy as CSV</span></button></div>
-<textarea id="manual" hidden readonly aria-label="CSV for manual copying"></textarea>
+<div class="bar"><h2>Results</h2>
+<div class="downloads">
+<button id="download" aria-expanded="false" aria-controls="formats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download</button>
+<div id="formats" hidden role="group" aria-label="Download all results">
+<button data-format="csv">CSV</button>
+<button data-format="docx">Word document</button>
+<button data-format="txt">Text file</button>
+<button data-format="pdf">PDF</button>
+</div>
+</div></div>
+<p id="downloadStatus" role="status"></p>
 <div class="filters" role="group" aria-label="Filter results">
 <button id="all">All <span></span></button>
 <button id="valid">Valid <span></span></button>

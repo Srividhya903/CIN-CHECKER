@@ -51,7 +51,12 @@ a{color:#1b54bc;font-weight:600;text-underline-offset:3px}
 .bar,.cardTitle{justify-content:space-between}
 .bar{margin-top:32px}
 .filters{margin:15px 0 10px;gap:9px}
-#copy,.filters button,#more{min-height:39px;padding:0 14px;font-size:14px}
+#download,.filters button,#more{min-height:39px;padding:0 14px;font-size:14px}
+.downloads{position:relative;margin-left:auto}
+#formats{position:absolute;right:0;top:calc(100% + 6px);z-index:5;background:white;padding:6px;border-radius:14px;border:1px solid #dbe4f0;box-shadow:0 10px 30px #14294424;width:min(192px,86vw);max-height:50dvh;overflow:auto}
+#formats button{width:100%;min-height:44px;justify-content:flex-start;padding:0 12px;color:#203958;border:0;border-radius:8px;font-size:14px}
+#formats button:hover,#formats button:focus-visible,#download[aria-expanded=true]{background:#edf4ff;color:#245ed9}
+#downloadStatus:not(:empty){margin-top:8px;color:#52657d;font-size:14px}
 .filters span{font-size:13px;background:#ebf1fb;border-radius:20px;padding:2px 8px}
 .filters [aria-pressed=true] span{background:#ffffff30}
 #valid:not([aria-pressed=true]) span,.good{background:#e1f7ee;color:#116744}

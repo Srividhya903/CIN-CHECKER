@@ -140,7 +140,7 @@ function card({id, errors, entity, fields}) {
 }
 
 function showMore() {
-  const end = Math.min(shown + 25, visible.length)
+  const end = Math.min(shown + 50, visible.length)
   while (shown < end) cards.append(card(visible[shown++]))
   select('#more').hidden = shown >= visible.length
   select('#summary').textContent = visible.length
